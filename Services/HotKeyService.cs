@@ -14,13 +14,16 @@ namespace CEpWindows.Services;
 public sealed class HotKeyService : IDisposable
 {
     private const int MainHotKeyId = 1000;
+    private const int LauncherHotKeyId = 1001;
     private const int PinHotKeyStartId = 2000;
 
     private HwndSource? _hwndSource;
     private readonly Dictionary<int, string> _pinHotKeys = new();
     private bool _mainRegistered;
+    private bool _launcherRegistered;
 
     public event Action? MainHotKeyPressed;
+    public event Action? LauncherHotKeyPressed;
     public event Action<string>? PinHotKeyPressed;
 
     public void Start()
@@ -35,6 +38,7 @@ public sealed class HotKeyService : IDisposable
         _hwndSource = new HwndSource(parameters);
         _hwndSource.AddHook(WndProc);
         RegisterMainHotKey();
+        RegisterLauncherHotKey();
     }
 
     public bool RegisterMainHotKey()
@@ -50,6 +54,21 @@ public sealed class HotKeyService : IDisposable
         var vk = AppSettings.Shared.MainHotKeyCode;
         _mainRegistered = NativeMethods.RegisterHotKey(_hwndSource.Handle, MainHotKeyId, mods, vk);
         return _mainRegistered;
+    }
+
+    public bool RegisterLauncherHotKey()
+    {
+        if (_hwndSource == null) return false;
+        if (_launcherRegistered)
+        {
+            NativeMethods.UnregisterHotKey(_hwndSource.Handle, LauncherHotKeyId);
+            _launcherRegistered = false;
+        }
+
+        var mods = AppSettings.Shared.LauncherHotKeyModifiers | NativeMethods.MOD_NOREPEAT;
+        var vk = AppSettings.Shared.LauncherHotKeyCode;
+        _launcherRegistered = NativeMethods.RegisterHotKey(_hwndSource.Handle, LauncherHotKeyId, mods, vk);
+        return _launcherRegistered;
     }
 
     public void SyncPinHotKeys(IEnumerable<ClipboardItem> items)
@@ -84,6 +103,11 @@ public sealed class HotKeyService : IDisposable
             if (id == MainHotKeyId)
             {
                 MainHotKeyPressed?.Invoke();
+                handled = true;
+            }
+            else if (id == LauncherHotKeyId)
+            {
+                LauncherHotKeyPressed?.Invoke();
                 handled = true;
             }
             else if (_pinHotKeys.TryGetValue(id, out var itemId))
@@ -147,6 +171,8 @@ public sealed class HotKeyService : IDisposable
         {
             if (_mainRegistered)
                 NativeMethods.UnregisterHotKey(_hwndSource.Handle, MainHotKeyId);
+            if (_launcherRegistered)
+                NativeMethods.UnregisterHotKey(_hwndSource.Handle, LauncherHotKeyId);
             foreach (var id in _pinHotKeys.Keys)
                 NativeMethods.UnregisterHotKey(_hwndSource.Handle, id);
             _pinHotKeys.Clear();

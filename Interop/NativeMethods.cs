@@ -40,7 +40,9 @@ internal static class NativeMethods
     public const uint VK_DOWN = 0x28;
     public const uint VK_LWIN = 0x5B;
     public const uint VK_RWIN = 0x5C;
+    public const uint VK_SPACE = 0x20;
     public const uint VK_I = 0x49;
+    public const uint VK_P = 0x50;
     public const uint VK_V = 0x56;
     public const uint VK_LBUTTON = 0x01;
     public const uint VK_RBUTTON = 0x02;

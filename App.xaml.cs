@@ -25,10 +25,13 @@ public partial class App : Application
     private SnippetService _snippetService = null!;
 
     private MainWindow _mainWindow = null!;
+    private AppLauncherWindow _launcherWindow = null!;
     private DockBarWindow _dockBarWindow = null!;
     private DockPinsWindow _dockPinsWindow = null!;
 
     private NotifyIcon? _trayIcon;
+    private ToolStripMenuItem? _mainMenuItem;
+    private ToolStripMenuItem? _launcherMenuItem;
     private ToolStripMenuItem? _startupMenuItem;
     private DispatcherTimer _dockHideTimer = null!;
     private IntPtr _lastExternalForegroundHwnd = IntPtr.Zero;
@@ -55,8 +58,9 @@ public partial class App : Application
 
         _store.ReloadAll();
 
-        // Ana pencere ve Dock pencereleri
+        // Ana pencere, Uygulama Başlatıcı ve Dock pencereleri
         _mainWindow = new MainWindow(_store, _pasteService);
+        _launcherWindow = new AppLauncherWindow(AppLauncherService.Shared);
         _dockBarWindow = new DockBarWindow(_store, _pasteService);
         _dockPinsWindow = new DockPinsWindow(_store, _pasteService);
 
@@ -72,9 +76,9 @@ public partial class App : Application
 
         // İlk açılışta sistem tepsisinden kısa bilgi göster (veya doğrudan hazır bekle)
         _trayIcon?.ShowBalloonTip(
-            2600,
+            2800,
             "CEp for Windows hazır",
-            $"Ana pencere: {AppSettings.Shared.MainHotKeyDisplay} • Hızlı bar: {AppSettings.ShortLabel(AppSettings.Shared.HotCornerPosition)} köşe",
+            $"Pano: {AppSettings.Shared.MainHotKeyDisplay} • Başlatıcı: {AppSettings.Shared.LauncherHotKeyDisplay} • Dock: {AppSettings.ShortLabel(AppSettings.Shared.HotCornerPosition)}",
             ToolTipIcon.None);
     }
 
@@ -105,6 +109,14 @@ public partial class App : Application
             UpdateTrayTooltip();
         };
 
+        AppSettings.Shared.LauncherHotKeyChanged += () =>
+        {
+            _hotKeyService.RegisterLauncherHotKey();
+            _launcherWindow.RefreshHotKeyBadge();
+            _mainWindow.RefreshSettingsUI();
+            UpdateTrayTooltip();
+        };
+
         AppSettings.Shared.SettingsChanged += () =>
         {
             _hotCornerService.Start();
@@ -115,6 +127,7 @@ public partial class App : Application
         };
 
         _hotKeyService.MainHotKeyPressed += ToggleMainWindow;
+        _hotKeyService.LauncherHotKeyPressed += ToggleLauncherWindow;
         _hotKeyService.PinHotKeyPressed += OnPinGlobalHotKey;
 
         _hotCornerService.IsDockVisible = () => _dockBarWindow.IsVisible || _dockPinsWindow.IsVisible;
@@ -175,10 +188,11 @@ public partial class App : Application
         if (fg == IntPtr.Zero) return;
 
         var mainHandle = new WindowInteropHelper(_mainWindow).Handle;
+        var launcherHandle = new WindowInteropHelper(_launcherWindow).Handle;
         var dockHandle = new WindowInteropHelper(_dockBarWindow).Handle;
         var pinsHandle = new WindowInteropHelper(_dockPinsWindow).Handle;
 
-        if (fg != mainHandle && fg != dockHandle && fg != pinsHandle)
+        if (fg != mainHandle && fg != launcherHandle && fg != dockHandle && fg != pinsHandle)
         {
             _lastExternalForegroundHwnd = fg;
         }
@@ -196,9 +210,32 @@ public partial class App : Application
         }
     }
 
+    private void ToggleLauncherWindow()
+    {
+        if (_launcherWindow.IsVisible)
+        {
+            _launcherWindow.HideAnimated();
+        }
+        else
+        {
+            ShowLauncherWindow();
+        }
+    }
+
+    private void ShowLauncherWindow()
+    {
+        CaptureExternalForegroundWindow();
+        HideDockImmediate();
+        HideMainWindow();
+        NativeMethods.GetCursorPos(out var pt);
+        var screen = Screen.FromPoint(new System.Drawing.Point(pt.X, pt.Y));
+        _launcherWindow.ShowAtScreen(screen);
+    }
+
     private void ShowMainWindow()
     {
         CaptureExternalForegroundWindow();
+        _launcherWindow.HideImmediate();
         HideDockImmediate();
         _mainWindow.RefreshData();
         _mainWindow.ShowCenteredNoActivate();
@@ -212,7 +249,7 @@ public partial class App : Application
 
     private void ShowDockAtScreen(Screen screen)
     {
-        if (_mainWindow.IsVisible) return;
+        if (_mainWindow.IsVisible || _launcherWindow.IsVisible) return;
         CaptureExternalForegroundWindow();
         _activeDockScreen = screen;
 
@@ -347,7 +384,10 @@ public partial class App : Application
         }
 
         var menu = new ContextMenuStrip();
-        menu.Items.Add($"Ana Pencereyi Aç ({AppSettings.Shared.MainHotKeyDisplay})", null, (_, _) => ShowMainWindow());
+        _mainMenuItem = new ToolStripMenuItem($"Pano Penceresini Aç ({AppSettings.Shared.MainHotKeyDisplay})", null, (_, _) => ShowMainWindow());
+        menu.Items.Add(_mainMenuItem);
+        _launcherMenuItem = new ToolStripMenuItem($"Uygulama Başlatıcı ({AppSettings.Shared.LauncherHotKeyDisplay})", null, (_, _) => ShowLauncherWindow());
+        menu.Items.Add(_launcherMenuItem);
         menu.Items.Add("Hızlı Dock Barını Aç", null, (_, _) =>
         {
             NativeMethods.GetCursorPos(out var pt);
@@ -399,8 +439,10 @@ public partial class App : Application
     private void UpdateTrayTooltip()
     {
         if (_trayIcon == null) return;
-        var tip = $"CEp ({AppSettings.Shared.MainHotKeyDisplay})";
+        var tip = $"CEp ({AppSettings.Shared.MainHotKeyDisplay} • {AppSettings.Shared.LauncherHotKeyDisplay})";
         _trayIcon.Text = tip.Length > 63 ? tip[..63] : tip;
+        if (_mainMenuItem != null) _mainMenuItem.Text = $"Pano Penceresini Aç ({AppSettings.Shared.MainHotKeyDisplay})";
+        if (_launcherMenuItem != null) _launcherMenuItem.Text = $"Uygulama Başlatıcı ({AppSettings.Shared.LauncherHotKeyDisplay})";
         if (_startupMenuItem != null) _startupMenuItem.Checked = StartupService.IsEnabled;
     }
 

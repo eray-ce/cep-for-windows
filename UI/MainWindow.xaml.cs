@@ -35,6 +35,7 @@ public partial class MainWindow : Window
 
     // Modal state
     private bool _recordingMainHotKey;
+    private bool _recordingLauncherHotKey;
     private bool _recordingPinHotKey;
     private ClipboardItem? _editingPinItem;
     private bool _isAddingQuicklink;
@@ -104,6 +105,7 @@ public partial class MainWindow : Window
     public void CloseModalIfOpen()
     {
         _recordingMainHotKey = false;
+        _recordingLauncherHotKey = false;
         _recordingPinHotKey = false;
         ModalBackdrop.Visibility = Visibility.Collapsed;
         SettingsModal.Visibility = Visibility.Collapsed;
@@ -132,8 +134,11 @@ public partial class MainWindow : Window
     {
         MainHotKeyPill.Text = AppSettings.Shared.MainHotKeyDisplay;
         MainHotKeyRecorderBtn.Content = _recordingMainHotKey
-            ? "Kısayol tuşlarına bas (ör. Ctrl+I, Alt+V)..."
+            ? "Kısayol tuşlarına bas (ör. Ctrl+P, Alt+V)..."
             : AppSettings.Shared.MainHotKeyDisplay;
+        LauncherHotKeyRecorderBtn.Content = _recordingLauncherHotKey
+            ? "Kısayol tuşlarına bas (ör. Ctrl+Space, Alt+Space)..."
+            : AppSettings.Shared.LauncherHotKeyDisplay;
 
         var pos = AppSettings.Shared.HotCornerPosition;
         StyleCornerBtn(CornerBLBtn, pos == HotCornerPosition.BottomLeft);
@@ -696,11 +701,12 @@ public partial class MainWindow : Window
         var realKey = e.Key == Key.System ? e.SystemKey : e.Key;
 
         // Global kısayol kaydı aktifse yakala
-        if (_recordingMainHotKey || _recordingPinHotKey)
+        if (_recordingMainHotKey || _recordingLauncherHotKey || _recordingPinHotKey)
         {
             if (realKey == Key.Escape)
             {
                 _recordingMainHotKey = false;
+                _recordingLauncherHotKey = false;
                 _recordingPinHotKey = false;
                 RefreshSettingsUI();
                 UpdatePinShortcutRecorderLabel();
@@ -729,7 +735,13 @@ public partial class MainWindow : Window
             {
                 _recordingMainHotKey = false;
                 AppSettings.Shared.UpdateMainHotKey(vk, mods);
-                ShowToast($"Ana kısayol: {label}");
+                ShowToast($"Pano kısayolu: {label}");
+            }
+            else if (_recordingLauncherHotKey)
+            {
+                _recordingLauncherHotKey = false;
+                AppSettings.Shared.UpdateLauncherHotKey(vk, mods);
+                ShowToast($"Başlatıcı kısayolu: {label}");
             }
             else
             {
@@ -953,6 +965,7 @@ public partial class MainWindow : Window
 
     private void MainHotKeyRecorderBtn_Click(object sender, RoutedEventArgs e)
     {
+        _recordingLauncherHotKey = false;
         _recordingMainHotKey = !_recordingMainHotKey;
         RefreshSettingsUI();
     }
@@ -961,7 +974,21 @@ public partial class MainWindow : Window
     {
         _recordingMainHotKey = false;
         AppSettings.Shared.ResetMainHotKeyToDefault();
-        ShowToast("Ana kısayol sıfırlandı (Ctrl+I)");
+        ShowToast("Pano kısayolu sıfırlandı (Ctrl+P)");
+    }
+
+    private void LauncherHotKeyRecorderBtn_Click(object sender, RoutedEventArgs e)
+    {
+        _recordingMainHotKey = false;
+        _recordingLauncherHotKey = !_recordingLauncherHotKey;
+        RefreshSettingsUI();
+    }
+
+    private void ResetLauncherHotKey_Click(object sender, RoutedEventArgs e)
+    {
+        _recordingLauncherHotKey = false;
+        AppSettings.Shared.ResetLauncherHotKeyToDefault();
+        ShowToast("Başlatıcı kısayolu sıfırlandı (Ctrl+Space)");
     }
 
     private void StartupCheckBox_Click(object sender, RoutedEventArgs e)

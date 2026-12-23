@@ -96,7 +96,7 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="CEp" Foreground="{StaticResource TextPrimaryBrush}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0" />
                             <Border Background="{StaticResource AccentBlueSoftBrush}" BorderBrush="{StaticResource AccentBlueBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="7,3">
-                                <TextBlock x:Name="MainHotKeyPill" Text="Ctrl+I" FontFamily="Consolas" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueBrush}" />
+                                <TextBlock x:Name="MainHotKeyPill" Text="Ctrl+P" FontFamily="Consolas" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueBrush}" />
                             </Border>
                         </StackPanel>
                     </StackPanel>
@@ -305,10 +305,16 @@
                             <Button x:Name="CornerOffBtn" Content="Kapalı" Tag="Disabled" Margin="4,0,0,0" Style="{StaticResource PillButtonStyle}" Click="CornerOption_Click" />
                         </UniformGrid>
 
-                        <TextBlock Text="Ana Pencere Açılış Kısayolu" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium" Margin="0,0,0,7" />
+                        <TextBlock Text="Ana Pencere Açılış Kısayolu (Pano)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium" Margin="0,0,0,7" />
+                        <DockPanel Margin="0,0,0,12">
+                            <Button DockPanel.Dock="Right" Content="Varsayılan (Ctrl+P)" Margin="8,0,0,0" Style="{StaticResource PillButtonStyle}" Click="ResetMainHotKey_Click" />
+                            <Button x:Name="MainHotKeyRecorderBtn" Content="Ctrl+P" Style="{StaticResource PillButtonStyle}" HorizontalContentAlignment="Left" Click="MainHotKeyRecorderBtn_Click" />
+                        </DockPanel>
+
+                        <TextBlock Text="Uygulama Başlatıcı Kısayolu" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" FontWeight="Medium" Margin="0,0,0,7" />
                         <DockPanel Margin="0,0,0,16">
-                            <Button DockPanel.Dock="Right" Content="Varsayılan (Ctrl+I)" Margin="8,0,0,0" Style="{StaticResource PillButtonStyle}" Click="ResetMainHotKey_Click" />
-                            <Button x:Name="MainHotKeyRecorderBtn" Content="Ctrl+I" Style="{StaticResource PillButtonStyle}" HorizontalContentAlignment="Left" Click="MainHotKeyRecorderBtn_Click" />
+                            <Button DockPanel.Dock="Right" Content="Varsayılan (Ctrl+Space)" Margin="8,0,0,0" Style="{StaticResource PillButtonStyle}" Click="ResetLauncherHotKey_Click" />
+                            <Button x:Name="LauncherHotKeyRecorderBtn" Content="Ctrl+Space" Style="{StaticResource PillButtonStyle}" HorizontalContentAlignment="Left" Click="LauncherHotKeyRecorderBtn_Click" />
                         </DockPanel>
 
                         <CheckBox x:Name="StartupCheckBox" Content="Windows açılışında CEp'i otomatik başlat" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12" Margin="0,0,0,16" Click="StartupCheckBox_Click" />

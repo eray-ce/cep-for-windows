@@ -19,13 +19,17 @@ public enum HotCornerPosition
 public sealed class AppSettingsData
 {
     public HotCornerPosition HotCornerPosition { get; set; } = HotCornerPosition.BottomLeft;
-    public uint MainHotKeyCode { get; set; } = NativeMethods.VK_I;
+    public uint MainHotKeyCode { get; set; } = NativeMethods.VK_P;
     public uint MainHotKeyModifiers { get; set; } = NativeMethods.MOD_CONTROL;
+    public uint LauncherHotKeyCode { get; set; } = NativeMethods.VK_SPACE;
+    public uint LauncherHotKeyModifiers { get; set; } = NativeMethods.MOD_CONTROL;
+    public int DefaultsVersion { get; set; } = 0;
     public bool SnippetsEnabled { get; set; } = true;
 }
 
 public sealed class AppSettings
 {
+    private const int CurrentDefaultsVersion = 2;
     private static readonly Lazy<AppSettings> LazyInstance = new(() => new AppSettings());
     public static AppSettings Shared => LazyInstance.Value;
 
@@ -34,6 +38,7 @@ public sealed class AppSettings
 
     public event Action? SettingsChanged;
     public event Action? MainHotKeyChanged;
+    public event Action? LauncherHotKeyChanged;
 
     private AppSettings()
     {
@@ -69,6 +74,18 @@ public sealed class AppSettings
         private set => _data.MainHotKeyModifiers = value;
     }
 
+    public uint LauncherHotKeyCode
+    {
+        get => _data.LauncherHotKeyCode;
+        private set => _data.LauncherHotKeyCode = value;
+    }
+
+    public uint LauncherHotKeyModifiers
+    {
+        get => _data.LauncherHotKeyModifiers;
+        private set => _data.LauncherHotKeyModifiers = value;
+    }
+
     public bool SnippetsEnabled
     {
         get => _data.SnippetsEnabled;
@@ -84,6 +101,9 @@ public sealed class AppSettings
     public string MainHotKeyDisplay =>
         Services.HotKeyService.FormatShortcut(MainHotKeyModifiers, MainHotKeyCode);
 
+    public string LauncherHotKeyDisplay =>
+        Services.HotKeyService.FormatShortcut(LauncherHotKeyModifiers, LauncherHotKeyCode);
+
     public void UpdateMainHotKey(uint keyCode, uint modifiers)
     {
         MainHotKeyCode = keyCode;
@@ -95,7 +115,21 @@ public sealed class AppSettings
 
     public void ResetMainHotKeyToDefault()
     {
-        UpdateMainHotKey(NativeMethods.VK_I, NativeMethods.MOD_CONTROL);
+        UpdateMainHotKey(NativeMethods.VK_P, NativeMethods.MOD_CONTROL);
+    }
+
+    public void UpdateLauncherHotKey(uint keyCode, uint modifiers)
+    {
+        LauncherHotKeyCode = keyCode;
+        LauncherHotKeyModifiers = modifiers;
+        Save();
+        LauncherHotKeyChanged?.Invoke();
+        SettingsChanged?.Invoke();
+    }
+
+    public void ResetLauncherHotKeyToDefault()
+    {
+        UpdateLauncherHotKey(NativeMethods.VK_SPACE, NativeMethods.MOD_CONTROL);
     }
 
     public static bool OpensAtTop(HotCornerPosition pos) =>
@@ -123,10 +157,32 @@ public sealed class AppSettings
                 var parsed = JsonSerializer.Deserialize<AppSettingsData>(json);
                 if (parsed != null)
                 {
+                    bool changed = false;
+                    if (parsed.DefaultsVersion < CurrentDefaultsVersion)
+                    {
+                        parsed.MainHotKeyCode = NativeMethods.VK_P;
+                        parsed.MainHotKeyModifiers = NativeMethods.MOD_CONTROL;
+                        parsed.LauncherHotKeyCode = NativeMethods.VK_SPACE;
+                        parsed.LauncherHotKeyModifiers = NativeMethods.MOD_CONTROL;
+                        parsed.DefaultsVersion = CurrentDefaultsVersion;
+                        changed = true;
+                    }
                     if (parsed.MainHotKeyCode == 0 || parsed.MainHotKeyModifiers == 0)
                     {
-                        parsed.MainHotKeyCode = NativeMethods.VK_I;
+                        parsed.MainHotKeyCode = NativeMethods.VK_P;
                         parsed.MainHotKeyModifiers = NativeMethods.MOD_CONTROL;
+                        changed = true;
+                    }
+                    if (parsed.LauncherHotKeyCode == 0 || parsed.LauncherHotKeyModifiers == 0)
+                    {
+                        parsed.LauncherHotKeyCode = NativeMethods.VK_SPACE;
+                        parsed.LauncherHotKeyModifiers = NativeMethods.MOD_CONTROL;
+                        changed = true;
+                    }
+                    if (changed)
+                    {
+                        _data = parsed;
+                        Save();
                     }
                     return parsed;
                 }
@@ -137,7 +193,10 @@ public sealed class AppSettings
             // Bozuk ayar dosyası varsa varsayılanlarla başla
         }
 
-        return new AppSettingsData();
+        var fresh = new AppSettingsData { DefaultsVersion = CurrentDefaultsVersion };
+        _data = fresh;
+        Save();
+        return fresh;
     }
 
     private void Save()

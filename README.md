@@ -37,7 +37,15 @@
   <img src="Assets/screenshot-dock.jpg" alt="CEp for Windows — Köşeden Açılan Dock Barı ve Büyüyen Pinler Kutusu" width="100%" />
 </p>
 
-### 3 Sütunlu Tam Pencere (`Ctrl+I` — Değiştirilebilir)
+### Uygulama Yağmuru Başlatıcı (`Ctrl+Space` — Değiştirilebilir)
+
+**CEp for Windows** artık yalnızca pano yöneticisi değil, aynı zamanda hafif bir uygulama başlatıcıdır. **`Ctrl+Space`** tuşuna bastığında ekranın tam üst ortasından, yüksekliğin **1/3'ü** boyutunda karanlık buz mavisi bir cam panel yumuşakça aşağı kayar:
+
+* **Arama Boşken (Uygulama Yağmuru):** Başlat Menüsündeki uygulama ikonları sakin bir yağmur gibi yukarıdan aşağı süzülür; üzerine geldiğinde büyüyüp adı görünür, tıkladığın anda açılır.
+* **Harf Yazdıkça (Havada Asılı Kartlar):** Türkçe karakter duyarlı fuzzy arama (`"vsc"` → `Visual Studio Code`) ve kullanım sıklığına (frecency) göre eşleşen uygulamalar havada asılı kartlara dönüşür.
+* **Hızlı Açılış:** `Enter` ile en ilgili (1. sıra) uygulamayı aç, `←`/`→` ile seç, `Ctrl+Enter` ile dosya konumunu aç, `Esc` ile yukarı kaydırarak kapat.
+
+### 3 Sütunlu Tam Pencere (`Ctrl+P` — Değiştirilebilir)
 
 Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son kopyalananları aşağı iter. **CEp for Windows**, pinler, görseller ve yazıları birbirinden net şekilde ayırır:
 
@@ -52,7 +60,7 @@ Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son
 ### Öne Çıkan Özellikler
 
 * **Odak Çalmayan Tasarım & Direkt Yapıştırma:** Dock barı açıldığında arkadaki uygulaman odak kaybetmez; çift tıkla veya `Enter` ile doğrudan imlecin olduğu yere yapıştırır (`Ctrl+V`).
-* **Değiştirilebilir Ana Kısayol:** Varsayılan `Ctrl+I` kısayolunu **Ayarlar (`⚙`)** menüsünden istediğin tuş kombinasyonuyla (ör. `Alt+V`, `Ctrl+Shift+V`) değiştirebilirsin.
+* **Değiştirilebilir Ana Kısayollar:** Varsayılan pano (`Ctrl+P`) ve **Uygulama Yağmuru Başlatıcı (`Ctrl+Space`)** kısayollarını **Ayarlar (`⚙`)** menüsünden istediğin tuş kombinasyonuyla değiştirebilirsin.
 * **Pinlere Özel Global Kısayollar:** İstediğin pine özel başlık ve global kısayol (ör. `Alt+Shift+1`) ata; uygulama kapalıyken bile bastığın anda yapıştırsın veya Quicklink'i açsın.
 * **Quicklinks & Snippets (`;kısaltma`):** Web adresleri ve yerel Windows klasörleri için tek tık Quicklink ekle; `;mail`, `;iban` gibi kısaltmalarla herhangi bir uygulamada otomatik metin genişlet (`{tarih}` ve `{saat}` destekli, Türkçe Q/F klavye uyumlu).
 * **%100 Yerel & Hafif:** Electron yok, bulut yok, telemetri yok. Saf C# / WPF (.NET 8) + yerel SQLite (`%LOCALAPPDATA%\CEp\`). 300 pinlenmemiş öğe limiti (pinler asla silinmez), şifre yöneticisi koruması ve tek tık Windows başlangıç ayarı.
@@ -61,7 +69,8 @@ Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son
 
 | Kısayol / Hareket | İşlev |
 | :--- | :--- |
-| **`Ctrl+I`** *(Ayarlardan değiştirilebilir)* | 3 sütunlu ana pencereyi aç / kapat |
+| **`Ctrl+P`** *(Ayarlardan değiştirilebilir)* | 3 sütunlu pano penceresini aç / kapat |
+| **`Ctrl+Space`** *(Ayarlardan değiştirilebilir)* | Uygulama Yağmuru Başlatıcıyı aç / kapat |
 | **Fare → Seçili Köşe** *(Sol Alt / Sağ Alt / Sol Üst / Sağ Üst)* | İnce Dock barı + büyüyen 2 sütunlu Pinler kutusunu aç |
 | **Çift Tık / `Enter`** | İmlecin olduğu yere doğrudan yapıştır *(Quicklink ise aç)* |
 | **Sürükle-Bırak** | Barı otomatik gizleyerek görseli (PNG) veya yazıyı başka uygulamaya bırak |
@@ -75,10 +84,10 @@ Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son
 #### Seçenek 1: Hazır Uygulamayı İndir (Önerilen)
 **[Releases](../../releases)** sayfasından ihtiyacına uygun paketi indirip ZIP'i aç ve `CEp.exe` dosyasına çift tıkla:
 
-* **`CEp-for-Windows-v1.0.0-standalone.zip` (~65 MB — Önerilen):** Bilgisayarında .NET kurulu olmasa bile kurulumsuz, tek tıkla doğrudan çalışır.
-* **`CEp-for-Windows-v1.0.0-lite.zip` (~3 MB — Hafif):** Sisteminde [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) zaten kuruluysa aynı uygulamanın çok daha küçük paketi.
+* **`CEp-for-Windows-v1.1.0-standalone.zip` (~65 MB — Önerilen):** Bilgisayarında .NET kurulu olmasa bile kurulumsuz, tek tıkla doğrudan çalışır.
+* **`CEp-for-Windows-v1.1.0-lite.zip` (~1.3 MB — Hafif):** Sisteminde [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) zaten kuruluysa aynı uygulamanın çok daha küçük paketi.
 
-> **İlk Açılış Notu (Windows SmartScreen):** Uygulama bireysel açık kaynak sertifikasız derlendiği için ilk açılışta *"Windows kişisel bilgisayarınızı korudu"* uyarısı çıkabilir; **Ek bilgi → Yine de çalıştır** diyerek başlatabilirsin. Uygulama sistem tepsisinde (sağ alt saat yanında) çalışır.
+> **İlk Açılış Notu (İmzasız Uygulama / Windows SmartScreen):** Uygulama bireysel açık kaynak sertifikasız derlendiği için ilk açılışta *"Windows kişisel bilgisayarınızı korudu"* uyarısı çıkabilir; **Ek bilgi → Yine de çalıştır** diyerek başlatabilirsin. Uygulama tamamen yereldir, internet erişimi kullanmaz ve sistem tepsisinde (sağ alt saat yanında) çalışır.
 
 #### Seçenek 2: Kaynak Koddan Derle
 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) kurulu herhangi bir Windows 10/11 bilgisayarda:
@@ -107,7 +116,15 @@ The signature feature of **CEp for Windows**: glide your cursor into your chosen
   <img src="Assets/screenshot-dock.jpg" alt="CEp for Windows — Hot-Corner Quick Dock Bar and Expanding Pins Box" width="100%" />
 </p>
 
-### 3-Column Floating Main Window (`Ctrl+I` — Customizable)
+### App Rain Launcher (`Ctrl+Space` — Customizable)
+
+**CEp for Windows** is now a 2-in-1 clipboard manager and ultra-light app launcher. Press **`Ctrl+Space`** and a dark ice-blue frosted-glass panel (1/3 of screen height) smoothly slides down from the top center:
+
+* **Empty Search (App Rain):** Installed Start Menu app icons gently drift down like rain; hover to reveal the app name and click to launch immediately.
+* **As You Type (Floating Cards):** Turkish-aware fuzzy search (`"vsc"` → `Visual Studio Code`) with frecency ranking transforms matching apps into suspended floating cards.
+* **Instant Controls:** Press `Enter` to open the top match, `←`/`→` to pick, `Ctrl+Enter` to reveal in Explorer, `Esc` to slide away.
+
+### 3-Column Floating Main Window (`Ctrl+P` — Customizable)
 
 In traditional clipboard managers, pinned items stack at the top and bury recent copies. **CEp for Windows** keeps Pins, Images, and Text cleanly separated:
 
@@ -122,7 +139,7 @@ In traditional clipboard managers, pinned items stack at the top and bury recent
 ### Key Features
 
 * **Non-Activating Dock & Direct Paste:** Opening the Dock bar never steals focus — double-click or press `Enter` to paste straight into your blinking cursor.
-* **Customizable Main Shortcut:** Change the default `Ctrl+I` shortcut anytime in **Settings (`⚙`)** to any combo you prefer (e.g., `Alt+V`, `Ctrl+Shift+V`).
+* **Customizable Main Shortcuts:** Change both the default clipboard shortcut (`Ctrl+P`) and the **App Rain Launcher (`Ctrl+Space`)** shortcut anytime in **Settings (`⚙`)**.
 * **Per-Pin Global Shortcuts:** Assign custom titles and global hotkeys (e.g., `Alt+Shift+1`) to any pin to paste text/images or launch Quicklinks even while CEp is closed.
 * **Quicklinks & Snippets (`;keyword`):** Add 1-click URL or local Windows folder Quicklinks, and expand text abbreviations like `;mail` or `;iban` in any app (supports `{tarih}` and `{saat}` placeholders).
 * **100% Local & Native:** Pure C# / WPF (.NET 8) + local SQLite (`%LOCALAPPDATA%\CEp\`). No Electron, no cloud, no telemetry. 300-item auto-pruning limit for unpinned history (pins are never deleted), plus automatic password manager exclusion (`1Password`, `Bitwarden`, `KeePass`, `ExcludeClipboardContentFromMonitorProcessing`).
@@ -132,8 +149,10 @@ In traditional clipboard managers, pinned items stack at the top and bury recent
 #### Option 1: Download Prebuilt Binary (Recommended)
 Download your preferred package from **[Releases](../../releases)**, unzip it, and run `CEp.exe`:
 
-* **`CEp-for-Windows-v1.0.0-standalone.zip` (~65 MB — Recommended):** Self-contained single executable — works out of the box with no .NET installation required.
-* **`CEp-for-Windows-v1.0.0-lite.zip` (~3 MB — Lightweight):** Tiny framework-dependent build if [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) is already installed.
+* **`CEp-for-Windows-v1.1.0-standalone.zip` (~65 MB — Recommended):** Self-contained single executable — works out of the box with no .NET installation required.
+* **`CEp-for-Windows-v1.1.0-lite.zip` (~1.3 MB — Lightweight):** Tiny framework-dependent build if [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) is already installed.
+
+> **First Launch Note (Unsigned App / Windows SmartScreen):** Because this open-source app is not code-signed with a paid certificate, Windows may show *"Windows protected your PC"* on first launch. Click **More info → Run anyway** to start. The app runs 100% locally with zero network requests.
 
 #### Option 2: Build from Source
 With [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) on Windows 10/11:
