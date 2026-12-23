@@ -228,8 +228,9 @@ internal static class NativeMethods
     public static void SetExStyleBit(IntPtr hwnd, int bit, bool enabled)
     {
         if (hwnd == IntPtr.Zero) return;
+        long flag = (uint)bit;
         var current = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
-        var updated = enabled ? (current | bit) : (current & ~bit);
+        var updated = enabled ? (current | flag) : (current & ~flag);
         SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(updated));
     }
 

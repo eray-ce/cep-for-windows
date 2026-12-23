@@ -37,13 +37,15 @@ jobs:
           -p:DebugSymbols=false
           -o publish/standalone
 
-      - name: Publish Lite (Framework-Dependent Single File, win-x64)
+      - name: Publish Lite (Framework-Dependent, win-x64)
         run: >
           dotnet publish CEpWindows.csproj
           -c Release
           -r win-x64
           --self-contained false
           -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=false
+          -p:EnableCompressionInSingleFile=false
           -p:DebugType=None
           -p:DebugSymbols=false
           -o publish/lite
@@ -54,7 +56,7 @@ jobs:
           $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev" }
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path publish/standalone/CEp.exe -DestinationPath "dist/CEp-for-Windows-$tag-standalone.zip" -Force
-          Compress-Archive -Path publish/lite/CEp.exe -DestinationPath "dist/CEp-for-Windows-$tag-lite.zip" -Force
+          Compress-Archive -Path publish/lite/* -DestinationPath "dist/CEp-for-Windows-$tag-lite.zip" -Force
           Get-ChildItem dist
 
       - name: Upload build artifacts
