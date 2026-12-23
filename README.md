@@ -45,6 +45,10 @@
 * **Harf Yazdıkça (Havada Asılı Kartlar):** Türkçe karakter duyarlı fuzzy arama (`"vsc"` → `Visual Studio Code`) ve kullanım sıklığına (frecency) göre eşleşen uygulamalar havada asılı kartlara dönüşür.
 * **Hızlı Açılış:** `Enter` ile en ilgili (1. sıra) uygulamayı aç, `←`/`→` ile seç, `Ctrl+Enter` ile dosya konumunu aç, `Esc` ile yukarı kaydırarak kapat.
 
+<p align="center">
+  <img src="Assets/screenshot-launcher.jpg" alt="CEp for Windows — Uygulama Yağmuru Başlatıcı" width="100%" />
+</p>
+
 ### 3 Sütunlu Tam Pencere (`Ctrl+P` — Değiştirilebilir)
 
 Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son kopyalananları aşağı iter. **CEp for Windows**, pinler, görseller ve yazıları birbirinden net şekilde ayırır:
@@ -123,6 +127,10 @@ The signature feature of **CEp for Windows**: glide your cursor into your chosen
 * **Empty Search (App Rain):** Installed Start Menu app icons gently drift down like rain; hover to reveal the app name and click to launch immediately.
 * **As You Type (Floating Cards):** Turkish-aware fuzzy search (`"vsc"` → `Visual Studio Code`) with frecency ranking transforms matching apps into suspended floating cards.
 * **Instant Controls:** Press `Enter` to open the top match, `←`/`→` to pick, `Ctrl+Enter` to reveal in Explorer, `Esc` to slide away.
+
+<p align="center">
+  <img src="Assets/screenshot-launcher.jpg" alt="CEp for Windows — App Rain Launcher" width="100%" />
+</p>
 
 ### 3-Column Floating Main Window (`Ctrl+P` — Customizable)
 
