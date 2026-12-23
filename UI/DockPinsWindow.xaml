@@ -1,0 +1,77 @@
+<Window x:Class="CEpWindows.UI.DockPinsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize">
+
+    <Border x:Name="RootBorder"
+            CornerRadius="16"
+            Background="{StaticResource GlassBackgroundBrush}"
+            BorderBrush="{StaticResource OuterBorderBrush}"
+            BorderThickness="1"
+            ClipToBounds="True">
+        <Grid>
+            <Border Background="{StaticResource GlassGlowTopLeft}" IsHitTestVisible="False" />
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="1" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Başlık -->
+                <DockPanel Grid.Row="0" Margin="10,9,10,7">
+                    <Border DockPanel.Dock="Right"
+                            Background="{StaticResource AccentBlueSoftBrush}"
+                            CornerRadius="8"
+                            Padding="6,1.5"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="PinCountText"
+                                   Text="0"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   FontFamily="Consolas"
+                                   Foreground="{StaticResource AccentBlueBrush}" />
+                    </Border>
+
+                    <TextBlock x:Name="ExpandedHintText"
+                               DockPanel.Dock="Right"
+                               Text="Çift Tık / Sürükle"
+                               FontSize="9.5"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,7,0"
+                               Visibility="Collapsed" />
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="📌" FontSize="10.5" Margin="0,0,5,0" Foreground="{StaticResource AccentBlueBrush}" />
+                        <TextBlock Text="Pinler" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Grid.Row="1" Background="{StaticResource HairlineBrush}" />
+
+                <!-- İçerik -->
+                <Grid Grid.Row="2">
+                    <TextBlock x:Name="EmptyPinsText"
+                               Text="Pinlenmiş öğe yok"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="11"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Visibility="Collapsed" />
+
+                    <ScrollViewer x:Name="PinsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <UniformGrid x:Name="PinsGrid" Columns="1" VerticalAlignment="Top" Margin="7,6,7,7" />
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

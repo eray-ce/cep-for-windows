@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Karanlık gece mavisi buzlu cam arka plan -->
+    <linearGradient id="bgGrad" x1="48" y1="36" x2="464" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#192C4E"/>
+      <stop offset="55%" stop-color="#0E182D"/>
+      <stop offset="100%" stop-color="#070D19"/>
+    </linearGradient>
+
+    <!-- Üst sol mavi cam parıltısı -->
+    <radialGradient id="topGlow" cx="0.28" cy="0.20" r="0.68">
+      <stop offset="0%" stop-color="#5EA3FF" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#5EA3FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Windows pencere panelleri gümüş-buz mavisi gradyanı -->
+    <linearGradient id="winPane" x1="120" y1="112" x2="392" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#D9EAFF"/>
+      <stop offset="100%" stop-color="#A8CCFA"/>
+    </linearGradient>
+
+    <!-- Açık cep iç derinlik gradyanı -->
+    <linearGradient id="pocketInner" x1="256" y1="240" x2="256" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071021"/>
+      <stop offset="100%" stop-color="#132544"/>
+    </linearGradient>
+
+    <!-- Cep ön katmanı -->
+    <linearGradient id="pocketFront" x1="150" y1="274" x2="360" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8F2FF"/>
+      <stop offset="100%" stop-color="#B0D1FB"/>
+    </linearGradient>
+
+    <!-- Cep içinden görünen pano kartı -->
+    <linearGradient id="clipCard" x1="194" y1="208" x2="318" y2="298" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76B6FF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+
+    <!-- 4 panelli Windows penceresi kırpma maskesi -->
+    <clipPath id="winClip">
+      <rect x="116" y="116" width="131" height="131" rx="22"/>
+      <rect x="265" y="116" width="131" height="131" rx="22"/>
+      <rect x="116" y="265" width="131" height="131" rx="22"/>
+      <rect x="265" y="265" width="131" height="131" rx="22"/>
+      <!-- Orta alt birleştirme (cep ağzının bütünleşik akması için) -->
+      <rect x="116" y="265" width="280" height="131" rx="24"/>
+    </clipPath>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- Yuvarlatılmış Uygulama Kutu Arka Planı -->
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#bgGrad)"/>
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#topGlow)"/>
+  <rect x="35" y="35" width="442" height="442" rx="93" stroke="#7EB8FF" stroke-opacity="0.30" stroke-width="5"/>
+
+  <!-- Windows Penceresi + Açılmış Cep Grubu -->
+  <g filter="url(#softShadow)">
+    <!-- Üst 2 Pencere Karesi -->
+    <rect x="116" y="116" width="131" height="131" rx="22" fill="url(#winPane)"/>
+    <rect x="265" y="116" width="131" height="131" rx="22" fill="url(#winPane)"/>
+
+    <!-- Alt Pencere Gövdesi (Açılmış Cep Formu) -->
+    <rect x="116" y="265" width="280" height="131" rx="26" fill="url(#pocketInner)"/>
+
+    <!-- Cebin İçinden Yukarı Uzanan Mavi Pano Kartı -->
+    <rect x="188" y="206" width="136" height="94" rx="16" fill="url(#clipCard)"/>
+    <rect x="208" y="226" width="66" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.94"/>
+    <rect x="208" y="244" width="94" height="7.5" rx="3.75" fill="#FFFFFF" fill-opacity="0.65"/>
+
+    <!-- Alt Cep Ön Katmanı (Ortada hafif pencere bölmesi iziyle dikişli cep) -->
+    <g clip-path="url(#winClip)">
+      <path d="M108 272 Q256 310 404 272 L404 410 L108 410 Z" fill="url(#pocketFront)"/>
+      <!-- Cep Ağzı Üst Parlak Çizgi -->
+      <path d="M122 276 Q256 312 390 276" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- İnce Mavi Cep Dikişi -->
+      <path d="M134 294 Q256 328 378 294" stroke="#3B82F6" stroke-opacity="0.62" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 9" fill="none"/>
+      <!-- İnce dikey pencere orta çizgisi vurgusu -->
+      <line x1="256" y1="306" x2="256" y2="396" stroke="#1E3A5F" stroke-opacity="0.22" stroke-width="6"/>
+    </g>
+  </g>
+</svg>
