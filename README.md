@@ -5,8 +5,8 @@
 <h1 align="center">CEp for Windows</h1>
 
 <p align="center">
-  <strong>Hafif, %100 yerel, WPF (.NET 8) native Windows pano yöneticisi — Köşeden açılan Dock barı, büyüyen 2 sütunlu Pinler, Quicklinks ve Snippets.</strong><br/>
-  <em>Lightweight, 100% local, native WPF (.NET 8) clipboard manager for Windows — Hot-corner Dock bar, expanding 2-column Pins, Quicklinks &amp; Snippets.</em>
+  <strong>Hafif, %100 yerel, WPF (.NET 8) native Windows pano yöneticisi — Köşeden açılan Dock barı, Uygulama Yağmuru, Anlık Çeviri, Quicklinks ve Snippets.</strong><br/>
+  <em>Lightweight, 100% local, native WPF (.NET 8) clipboard manager for Windows — Hot-corner Dock bar, App Rain Launcher, Instant Hover Translate, Quicklinks &amp; Snippets.</em>
 </p>
 
 <p align="center">
@@ -49,6 +49,14 @@
   <img src="Assets/screenshot-launcher.jpg" alt="CEp for Windows — Uygulama Yağmuru Başlatıcı" width="100%" />
 </p>
 
+### Anlık Hover Çeviri (`Ctrl + Alt` — 220 ms basılı tut)
+
+Türkçe Q/F klavyelerde `AltGr` çakışmasını önleyecek şekilde korunan **`Ctrl + Alt`** tuşlarını (Ayarlar'dan `Alt + Shift` veya `Ctrl + Shift` seçilebilir) herhangi bir kelimenin veya cümlenin üzerinde **220 ms** basılı tuttuğunda imlecin üstünde, kelimeyi kapatmayan hafif saydam buz mavisi cam bir baloncuk açılır:
+
+* **Akıllı Karma Çıktı:** Seçili kelimenin anlamını ve bulunduğu cümlenin çevirisini tek bakışta sade, taşmayan bir kartta gösterir.
+* **Canlı Kontroller:** Tuşları basılı tutarken baloncuktaki **`EN ⇄ TR`** (`Tab`) ile yön değiştirebilir veya **`Kopyala`** (`C`) ile çeviriyi panoya alabilirsin.
+* **Windows UI Automation (`UIA`) & 3 Sağlayıcı:** Tarayıcı, ofis, kod editörü ve native pencerelerden doğrudan metin okur; ücretsiz 3 çeviri sağlayıcısı ve HTTP 429 cooldown korumalı önbellek kullanır.
+
 ### 3 Sütunlu Tam Pencere (`Ctrl+P` — Değiştirilebilir)
 
 Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son kopyalananları aşağı iter. **CEp for Windows**, pinler, görseller ve yazıları birbirinden net şekilde ayırır:
@@ -67,6 +75,7 @@ Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son
 * **Değiştirilebilir Ana Kısayollar:** Varsayılan pano (`Ctrl+P`) ve **Uygulama Yağmuru Başlatıcı (`Ctrl+Space`)** kısayollarını **Ayarlar (`⚙`)** menüsünden istediğin tuş kombinasyonuyla değiştirebilirsin.
 * **Pinlere Özel Global Kısayollar:** İstediğin pine özel başlık ve global kısayol (ör. `Alt+Shift+1`) ata; uygulama kapalıyken bile bastığın anda yapıştırsın veya Quicklink'i açsın.
 * **Quicklinks & Snippets (`;kısaltma`):** Web adresleri ve yerel Windows klasörleri için tek tık Quicklink ekle; `;mail`, `;iban` gibi kısaltmalarla herhangi bir uygulamada otomatik metin genişlet (`{tarih}` ve `{saat}` destekli, Türkçe Q/F klavye uyumlu).
+* **Pil Dostu Adaptif İzleme:** Fare hareketsizken köşe yoklama sıklığını otomatik düşürür ve ekran kilitlendiğinde izlemeyi tamamen duraklatır.
 * **%100 Yerel & Hafif:** Electron yok, bulut yok, telemetri yok. Saf C# / WPF (.NET 8) + yerel SQLite (`%LOCALAPPDATA%\CEp\`). 300 pinlenmemiş öğe limiti (pinler asla silinmez), şifre yöneticisi koruması ve tek tık Windows başlangıç ayarı.
 
 ### Kısayollar
@@ -75,6 +84,7 @@ Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son
 | :--- | :--- |
 | **`Ctrl+P`** *(Ayarlardan değiştirilebilir)* | 3 sütunlu pano penceresini aç / kapat |
 | **`Ctrl+Space`** *(Ayarlardan değiştirilebilir)* | Uygulama Yağmuru Başlatıcıyı aç / kapat |
+| **`Ctrl + Alt`** *(220 ms basılı tut)* | Fare altındaki kelime ve cümleyi anlık çevir (`Tab`: EN⇄TR, `C`: Kopyala) |
 | **Fare → Seçili Köşe** *(Sol Alt / Sağ Alt / Sol Üst / Sağ Üst)* | İnce Dock barı + büyüyen 2 sütunlu Pinler kutusunu aç |
 | **Çift Tık / `Enter`** | İmlecin olduğu yere doğrudan yapıştır *(Quicklink ise aç)* |
 | **Sürükle-Bırak** | Barı otomatik gizleyerek görseli (PNG) veya yazıyı başka uygulamaya bırak |
@@ -88,10 +98,17 @@ Klasik pano yöneticilerinde pinlenen öğeler listenin en üstünde birikip son
 #### Seçenek 1: Hazır Uygulamayı İndir (Önerilen)
 **[Releases](../../releases)** sayfasından ihtiyacına uygun paketi indirip ZIP'i aç ve `CEp.exe` dosyasına çift tıkla:
 
-* **`CEp-for-Windows-v1.1.0-standalone.zip` (~65 MB — Önerilen):** Bilgisayarında .NET kurulu olmasa bile kurulumsuz, tek tıkla doğrudan çalışır.
-* **`CEp-for-Windows-v1.1.0-lite.zip` (~1.3 MB — Hafif):** Sisteminde [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) zaten kuruluysa aynı uygulamanın çok daha küçük paketi.
+* **`CEp-for-Windows-v1.2.0-standalone.zip` (~65 MB — Önerilen):** Bilgisayarında .NET kurulu olmasa bile kurulumsuz, tek tıkla doğrudan çalışır.
+* **`CEp-for-Windows-v1.2.0-lite.zip` (~1.3 MB — Hafif):** Sisteminde [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) zaten kuruluysa aynı uygulamanın çok daha küçük paketi.
 
-> **İlk Açılış Notu (İmzasız Uygulama / Windows SmartScreen):** Uygulama bireysel açık kaynak sertifikasız derlendiği için ilk açılışta *"Windows kişisel bilgisayarınızı korudu"* uyarısı çıkabilir; **Ek bilgi → Yine de çalıştır** diyerek başlatabilirsin. Uygulama tamamen yereldir, internet erişimi kullanmaz ve sistem tepsisinde (sağ alt saat yanında) çalışır.
+#### Tek Satır PowerShell Güncelleme (Veriler Korunur)
+Mevcut `%LOCALAPPDATA%\CEp\cep.db` geçmişine ve ayarlarına dokunmadan son sürümü indirip kurar:
+
+```powershell
+Stop-Process -Name CEp -Force -ErrorAction SilentlyContinue; $r = Invoke-RestMethod 'https://api.github.com/repos/eray-ce/cep-for-windows/releases/latest'; $a = $r.assets | Where-Object { $_.name -like '*-standalone.zip' } | Select-Object -First 1; $z = Join-Path $env:TEMP $a.name; Invoke-WebRequest $a.browser_download_url -OutFile $z; $d = Join-Path $env:LOCALAPPDATA 'Programs\CEp'; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Path $z -DestinationPath $d -Force; Remove-Item $z -Force; Start-Process (Join-Path $d 'CEp.exe')
+```
+
+> **İlk Açılış Notu (İmzasız Uygulama / Windows SmartScreen):** Uygulama bireysel açık kaynak sertifikasız derlendiği için ilk açılışta *"Windows kişisel bilgisayarınızı korudu"* uyarısı çıkabilir; **Ek bilgi → Yine de çalıştır** diyerek başlatabilirsin. Pano yöneticisi tamamen yereldir; yalnızca Anlık Çeviri tetiklendiğinde ilgili metin çeviri servisine gönderilir.
 
 #### Seçenek 2: Kaynak Koddan Derle
 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) kurulu herhangi bir Windows 10/11 bilgisayarda:
@@ -132,6 +149,14 @@ The signature feature of **CEp for Windows**: glide your cursor into your chosen
   <img src="Assets/screenshot-launcher.jpg" alt="CEp for Windows — App Rain Launcher" width="100%" />
 </p>
 
+### Instant Hover Translate (`Ctrl + Alt` — hold 220 ms)
+
+Hold **`Ctrl + Alt`** (left `Alt` with built-in Turkish `AltGr` conflict guard; customizable to `Alt + Shift` or `Ctrl + Shift` in Settings) over any word or sentence for **220 ms** to open a translucent ice-blue frosted-glass bubble cleanly above your cursor without covering the text:
+
+* **Smart Hybrid Output:** Displays both the hovered word translation and surrounding sentence translation in a compact, overflow-free card.
+* **Live Controls While Holding:** Click **`EN ⇄ TR`** (or press `Tab`) to flip direction, or click **`Copy`** (or press `C`) to copy the translation.
+* **Windows UI Automation (`UIA`) & 3 Providers:** Reads text directly from browsers, editors, office apps, and native windows with 3-provider fallback and HTTP 429 cooldown caching.
+
 ### 3-Column Floating Main Window (`Ctrl+P` — Customizable)
 
 In traditional clipboard managers, pinned items stack at the top and bury recent copies. **CEp for Windows** keeps Pins, Images, and Text cleanly separated:
@@ -150,17 +175,25 @@ In traditional clipboard managers, pinned items stack at the top and bury recent
 * **Customizable Main Shortcuts:** Change both the default clipboard shortcut (`Ctrl+P`) and the **App Rain Launcher (`Ctrl+Space`)** shortcut anytime in **Settings (`⚙`)**.
 * **Per-Pin Global Shortcuts:** Assign custom titles and global hotkeys (e.g., `Alt+Shift+1`) to any pin to paste text/images or launch Quicklinks even while CEp is closed.
 * **Quicklinks & Snippets (`;keyword`):** Add 1-click URL or local Windows folder Quicklinks, and expand text abbreviations like `;mail` or `;iban` in any app (supports `{tarih}` and `{saat}` placeholders).
-* **100% Local & Native:** Pure C# / WPF (.NET 8) + local SQLite (`%LOCALAPPDATA%\CEp\`). No Electron, no cloud, no telemetry. 300-item auto-pruning limit for unpinned history (pins are never deleted), plus automatic password manager exclusion (`1Password`, `Bitwarden`, `KeePass`, `ExcludeClipboardContentFromMonitorProcessing`).
+* **Battery-Friendly Adaptive Monitoring:** Automatically lowers hot-corner polling frequency while idle and pauses completely when Windows is locked.
+* **100% Local Clipboard & Native Stack:** Pure C# / WPF (.NET 8) + local SQLite (`%LOCALAPPDATA%\CEp\`). No Electron, no cloud, no telemetry. 300-item auto-pruning limit for unpinned history (pins are never deleted), plus automatic password manager exclusion (`1Password`, `Bitwarden`, `KeePass`, `ExcludeClipboardContentFromMonitorProcessing`).
 
 ### Installation
 
 #### Option 1: Download Prebuilt Binary (Recommended)
 Download your preferred package from **[Releases](../../releases)**, unzip it, and run `CEp.exe`:
 
-* **`CEp-for-Windows-v1.1.0-standalone.zip` (~65 MB — Recommended):** Self-contained single executable — works out of the box with no .NET installation required.
-* **`CEp-for-Windows-v1.1.0-lite.zip` (~1.3 MB — Lightweight):** Tiny framework-dependent build if [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) is already installed.
+* **`CEp-for-Windows-v1.2.0-standalone.zip` (~65 MB — Recommended):** Self-contained single executable — works out of the box with no .NET installation required.
+* **`CEp-for-Windows-v1.2.0-lite.zip` (~1.3 MB — Lightweight):** Tiny framework-dependent build if [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) is already installed.
 
-> **First Launch Note (Unsigned App / Windows SmartScreen):** Because this open-source app is not code-signed with a paid certificate, Windows may show *"Windows protected your PC"* on first launch. Click **More info → Run anyway** to start. The app runs 100% locally with zero network requests.
+#### One-Line PowerShell Auto-Update (Preserves Data)
+Updates the app in `%LOCALAPPDATA%\Programs\CEp` without touching `%LOCALAPPDATA%\CEp\cep.db` or settings:
+
+```powershell
+Stop-Process -Name CEp -Force -ErrorAction SilentlyContinue; $r = Invoke-RestMethod 'https://api.github.com/repos/eray-ce/cep-for-windows/releases/latest'; $a = $r.assets | Where-Object { $_.name -like '*-standalone.zip' } | Select-Object -First 1; $z = Join-Path $env:TEMP $a.name; Invoke-WebRequest $a.browser_download_url -OutFile $z; $d = Join-Path $env:LOCALAPPDATA 'Programs\CEp'; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Path $z -DestinationPath $d -Force; Remove-Item $z -Force; Start-Process (Join-Path $d 'CEp.exe')
+```
+
+> **First Launch Note (Unsigned App / Windows SmartScreen):** Because this open-source app is not code-signed with a paid certificate, Windows may show *"Windows protected your PC"* on first launch. Click **More info → Run anyway** to start. The clipboard manager itself makes zero network requests; only Instant Hover Translate sends the hovered text when triggered.
 
 #### Option 2: Build from Source
 With [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) on Windows 10/11:
@@ -176,7 +209,8 @@ dotnet publish CEpWindows.csproj -c Release -r win-x64 --self-contained true -p:
 
 ## Privacy & License
 
-* All clipboard history, screenshots, pins, and snippets stay strictly local in `%LOCALAPPDATA%\CEp\`.
-* Zero network calls, zero analytics, automatic password-manager exclusion.
+* All clipboard history, screenshots, pins, and snippets stay strictly local in `%LOCALAPPDATA%\CEp\` with zero analytics and zero cloud sync.
+* **Network Disclosure:** The clipboard manager makes zero network calls. Only when you explicitly trigger **Instant Hover Translate (`Ctrl + Alt`)** is the hovered text sent to the translation endpoint (can be disabled anytime in Settings).
+* Automatic password-manager exclusion.
 * Looking for macOS? Check out **[CEp for Mac](https://github.com/eray-ce/cep-for-mac)**.
 * Released under the [MIT License](LICENSE).

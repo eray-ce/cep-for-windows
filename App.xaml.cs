@@ -23,9 +23,11 @@ public partial class App : Application
     private HotKeyService _hotKeyService = null!;
     private HotCornerService _hotCornerService = null!;
     private SnippetService _snippetService = null!;
+    private HoverTranslateService _hoverTranslateService = null!;
 
     private MainWindow _mainWindow = null!;
     private AppLauncherWindow _launcherWindow = null!;
+    private TranslateBubbleWindow _translateBubbleWindow = null!;
     private DockBarWindow _dockBarWindow = null!;
     private DockPinsWindow _dockPinsWindow = null!;
 
@@ -55,12 +57,14 @@ public partial class App : Application
         _hotKeyService = new HotKeyService();
         _hotCornerService = new HotCornerService(Dispatcher);
         _snippetService = new SnippetService(Dispatcher, _pasteService);
+        _hoverTranslateService = new HoverTranslateService(Dispatcher);
 
         _store.ReloadAll();
 
-        // Ana pencere, Uygulama Başlatıcı ve Dock pencereleri
+        // Ana pencere, Uygulama Başlatıcı, Anlık Çeviri ve Dock pencereleri
         _mainWindow = new MainWindow(_store, _pasteService);
         _launcherWindow = new AppLauncherWindow(AppLauncherService.Shared);
+        _translateBubbleWindow = new TranslateBubbleWindow();
         _dockBarWindow = new DockBarWindow(_store, _pasteService);
         _dockPinsWindow = new DockPinsWindow(_store, _pasteService);
 
@@ -71,6 +75,7 @@ public partial class App : Application
         _hotKeyService.Start();
         _hotKeyService.SyncPinHotKeys(_store.AllItems);
         _hotCornerService.Start();
+        _hoverTranslateService.Start();
         _snippetService.SnippetsProvider = () => _store.Snippets;
         _snippetService.Start();
 
@@ -120,11 +125,22 @@ public partial class App : Application
         AppSettings.Shared.SettingsChanged += () =>
         {
             _hotCornerService.Start();
+            _hoverTranslateService.Restart();
             if (AppSettings.Shared.SnippetsEnabled) _snippetService.Start();
             else _snippetService.Stop();
             _mainWindow.RefreshSettingsUI();
             UpdateTrayTooltip();
         };
+
+        _hoverTranslateService.IsPointerInsideBubble = () => _translateBubbleWindow.IsPointerInsideBubble();
+        _hoverTranslateService.ShowOrUpdateRequested += (snap, x, y) => _translateBubbleWindow.ShowOrUpdate(snap, x, y);
+        _hoverTranslateService.HideRequested += () => _translateBubbleWindow.HideBubble();
+        _translateBubbleWindow.ToggleDirectionRequested += () =>
+        {
+            AppSettings.Shared.ToggleTranslateDirection();
+            _hoverTranslateService.RetranslateCurrent();
+        };
+        _translateBubbleWindow.CopyRequested += () => _hoverTranslateService.CopyCurrentTranslation();
 
         _hotKeyService.MainHotKeyPressed += ToggleMainWindow;
         _hotKeyService.LauncherHotKeyPressed += ToggleLauncherWindow;
@@ -189,10 +205,11 @@ public partial class App : Application
 
         var mainHandle = new WindowInteropHelper(_mainWindow).Handle;
         var launcherHandle = new WindowInteropHelper(_launcherWindow).Handle;
+        var translateHandle = new WindowInteropHelper(_translateBubbleWindow).Handle;
         var dockHandle = new WindowInteropHelper(_dockBarWindow).Handle;
         var pinsHandle = new WindowInteropHelper(_dockPinsWindow).Handle;
 
-        if (fg != mainHandle && fg != launcherHandle && fg != dockHandle && fg != pinsHandle)
+        if (fg != mainHandle && fg != launcherHandle && fg != translateHandle && fg != dockHandle && fg != pinsHandle)
         {
             _lastExternalForegroundHwnd = fg;
         }
@@ -461,6 +478,8 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _trayIcon?.Dispose();
+        _hoverTranslateService?.Dispose();
+        _translateBubbleWindow?.Close();
         _snippetService?.Dispose();
         _hotCornerService?.Dispose();
         _hotKeyService?.Dispose();

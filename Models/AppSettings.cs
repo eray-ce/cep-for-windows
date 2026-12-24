@@ -16,6 +16,21 @@ public enum HotCornerPosition
     Disabled
 }
 
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum TranslateDirection
+{
+    EnToTr,
+    TrToEn
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum TranslateTriggerModifier
+{
+    CtrlAlt,
+    AltShift,
+    CtrlShift
+}
+
 public sealed class AppSettingsData
 {
     public HotCornerPosition HotCornerPosition { get; set; } = HotCornerPosition.BottomLeft;
@@ -25,6 +40,9 @@ public sealed class AppSettingsData
     public uint LauncherHotKeyModifiers { get; set; } = NativeMethods.MOD_CONTROL;
     public int DefaultsVersion { get; set; } = 0;
     public bool SnippetsEnabled { get; set; } = true;
+    public bool HoverTranslateEnabled { get; set; } = true;
+    public TranslateDirection TranslateDirection { get; set; } = TranslateDirection.EnToTr;
+    public TranslateTriggerModifier TranslateTrigger { get; set; } = TranslateTriggerModifier.CtrlAlt;
 }
 
 public sealed class AppSettings
@@ -97,6 +115,62 @@ public sealed class AppSettings
             SettingsChanged?.Invoke();
         }
     }
+
+    public bool HoverTranslateEnabled
+    {
+        get => _data.HoverTranslateEnabled;
+        set
+        {
+            if (_data.HoverTranslateEnabled == value) return;
+            _data.HoverTranslateEnabled = value;
+            Save();
+            SettingsChanged?.Invoke();
+        }
+    }
+
+    public TranslateDirection TranslateDirection
+    {
+        get => _data.TranslateDirection;
+        set
+        {
+            if (_data.TranslateDirection == value) return;
+            _data.TranslateDirection = value;
+            Save();
+            SettingsChanged?.Invoke();
+        }
+    }
+
+    public TranslateTriggerModifier TranslateTrigger
+    {
+        get => _data.TranslateTrigger;
+        set
+        {
+            if (_data.TranslateTrigger == value) return;
+            _data.TranslateTrigger = value;
+            Save();
+            SettingsChanged?.Invoke();
+        }
+    }
+
+    public void ToggleTranslateDirection()
+    {
+        TranslateDirection = TranslateDirection == TranslateDirection.EnToTr
+            ? TranslateDirection.TrToEn
+            : TranslateDirection.EnToTr;
+    }
+
+    public static string TranslateDirectionLabel(TranslateDirection dir) => dir switch
+    {
+        TranslateDirection.EnToTr => "EN → TR",
+        _ => "TR → EN"
+    };
+
+    public static string TranslateTriggerLabel(TranslateTriggerModifier trig) => trig switch
+    {
+        TranslateTriggerModifier.CtrlAlt => "Ctrl + Alt",
+        TranslateTriggerModifier.AltShift => "Alt + Shift",
+        _ => "Ctrl + Shift"
+    };
 
     public string MainHotKeyDisplay =>
         Services.HotKeyService.FormatShortcut(MainHotKeyModifiers, MainHotKeyCode);

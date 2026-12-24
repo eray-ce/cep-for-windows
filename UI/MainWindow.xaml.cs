@@ -149,6 +149,15 @@ public partial class MainWindow : Window
 
         StartupCheckBox.IsChecked = StartupService.IsEnabled;
         SnippetsEnabledCheck.IsChecked = AppSettings.Shared.SnippetsEnabled;
+
+        HoverTranslateCheckBox.IsChecked = AppSettings.Shared.HoverTranslateEnabled;
+        var dir = AppSettings.Shared.TranslateDirection;
+        StyleCornerBtn(TranslateEnTrBtn, dir == TranslateDirection.EnToTr);
+        StyleCornerBtn(TranslateTrEnBtn, dir == TranslateDirection.TrToEn);
+        var trig = AppSettings.Shared.TranslateTrigger;
+        StyleCornerBtn(TriggerCtrlAltBtn, trig == TranslateTriggerModifier.CtrlAlt);
+        StyleCornerBtn(TriggerAltShiftBtn, trig == TranslateTriggerModifier.AltShift);
+        StyleCornerBtn(TriggerCtrlShiftBtn, trig == TranslateTriggerModifier.CtrlShift);
     }
 
     public void RefreshData()
@@ -996,6 +1005,37 @@ public partial class MainWindow : Window
         bool enable = StartupCheckBox.IsChecked == true;
         StartupService.SetEnabled(enable);
         ShowToast(enable ? "Windows açılışında başlatılacak" : "Otomatik başlatma kapatıldı");
+    }
+
+    private void HoverTranslateCheckBox_Click(object sender, RoutedEventArgs e)
+    {
+        bool enable = HoverTranslateCheckBox.IsChecked == true;
+        AppSettings.Shared.HoverTranslateEnabled = enable;
+        ShowToast(enable ? "Anlık çeviri aktif" : "Anlık çeviri kapatıldı");
+    }
+
+    private void TranslateDirection_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button btn &&
+            btn.Tag is string raw &&
+            Enum.TryParse<TranslateDirection>(raw, out var dir))
+        {
+            AppSettings.Shared.TranslateDirection = dir;
+            RefreshSettingsUI();
+            ShowToast($"Çeviri yönü: {AppSettings.TranslateDirectionLabel(dir)}");
+        }
+    }
+
+    private void TranslateTrigger_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button btn &&
+            btn.Tag is string raw &&
+            Enum.TryParse<TranslateTriggerModifier>(raw, out var trig))
+        {
+            AppSettings.Shared.TranslateTrigger = trig;
+            RefreshSettingsUI();
+            ShowToast($"Çeviri tetikleyicisi: {AppSettings.TranslateTriggerLabel(trig)}");
+        }
     }
 
     private void ClearHistoryBtn_Click(object sender, RoutedEventArgs e)
