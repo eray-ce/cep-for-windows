@@ -302,9 +302,9 @@ internal static class WindowsScreenTextReader
                         string? sentence = null;
                         try
                         {
-                            var sentRange = range.Clone();
-                            sentRange.ExpandToEnclosingUnit(TextUnit.Sentence);
-                            sentence = CleanSentence(sentRange.GetText(MaxSentenceChars + 40));
+                            var lineRange = range.Clone();
+                            lineRange.ExpandToEnclosingUnit(TextUnit.Line);
+                            sentence = CleanSentence(lineRange.GetText(MaxSentenceChars + 40));
                         }
                         catch { }
 
@@ -312,9 +312,9 @@ internal static class WindowsScreenTextReader
                         {
                             try
                             {
-                                var lineRange = range.Clone();
-                                lineRange.ExpandToEnclosingUnit(TextUnit.Line);
-                                sentence = CleanSentence(lineRange.GetText(MaxSentenceChars + 40));
+                                var paraRange = range.Clone();
+                                paraRange.ExpandToEnclosingUnit(TextUnit.Paragraph);
+                                sentence = CleanSentence(paraRange.GetText(MaxSentenceChars + 40));
                             }
                             catch { }
                         }
@@ -442,20 +442,6 @@ public sealed class HoverTranslateService : IDisposable
         _dispatcher = dispatcher;
         _hookProc = HookCallback;
 
-        _dwellTimer = new DispatcherTimer(DispatcherPriority.Normal, dispatcher)
-        {
-            Interval = TimeSpan.FromMilliseconds(DwellMs)
-        };
-        _dwellTimer.Tick += (_, _) =>
-        {
-            _dwellTimer.Stop();
-            if (!_isHoldingTrigger || _abortedByOtherKey) return;
-            _isActive = true;
-            _lastLookupKey = string.Empty;
-            _movePollTimer.Start();
-            TriggerTranslationAtCurrentMouse();
-        };
-
         _movePollTimer = new DispatcherTimer(DispatcherPriority.Background, dispatcher)
         {
             Interval = TimeSpan.FromMilliseconds(MovePollMs)
@@ -471,6 +457,20 @@ public sealed class HoverTranslateService : IDisposable
             _moveDebounceTimer.Stop();
             if (!_isActive || !_isHoldingTrigger || _abortedByOtherKey) return;
             if (IsPointerInsideBubble?.Invoke() == true) return;
+            TriggerTranslationAtCurrentMouse();
+        };
+
+        _dwellTimer = new DispatcherTimer(DispatcherPriority.Normal, dispatcher)
+        {
+            Interval = TimeSpan.FromMilliseconds(DwellMs)
+        };
+        _dwellTimer.Tick += (_, _) =>
+        {
+            _dwellTimer.Stop();
+            if (!_isHoldingTrigger || _abortedByOtherKey) return;
+            _isActive = true;
+            _lastLookupKey = string.Empty;
+            _movePollTimer.Start();
             TriggerTranslationAtCurrentMouse();
         };
 
